@@ -222,7 +222,7 @@ export default function CheckoutForm({ items }) {
 
         <button
           type="submit"
-          className="mt-5 h-12 rounded bg-[#DB4444] px-7 text-sm font-medium text-white transition-colors hover:bg-[#c23a3a]"
+          className="mt-5 h-12 w-full rounded bg-[#DB4444] px-7 text-sm font-medium text-white transition-colors hover:bg-[#c23a3a] sm:w-auto"
         >
           Place Order
         </button>

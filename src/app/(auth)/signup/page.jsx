@@ -5,9 +5,9 @@ export const metadata = { title: "Create an account | Exclusive" };
 
 export default function SignUpPage() {
   return (
-    <section className="grid lg:grid-cols-[805fr_635fr] mb-[160px] mt-15 ">
+    <section className="mb-20 mt-10 grid w-full lg:mb-[160px] lg:grid-cols-[805fr_635fr] lg:mt-[60px]">
       {/* Side image: hidden on mobile/tablet, shown on desktop */}
-      <div className="relative hidden min-h-[781px] lg:block ">
+      <div className="relative hidden min-h-[781px] lg:block">
         <Image
         
           src="/images/signUp.jpg"

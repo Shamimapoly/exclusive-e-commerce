@@ -208,7 +208,7 @@ export default function HomePage() {
           ))}
         </div>
 
-        <div className="grid gap-6 md:grid-cols-[190px_minmax(0,1fr)]">
+        <div className="grid min-w-0 gap-6 md:grid-cols-[190px_minmax(0,1fr)]">
           <aside className="hidden border-r border-black/20 pr-4 md:block">
             <ul className="space-y-3 pt-1">
               {categories.map((category) => (

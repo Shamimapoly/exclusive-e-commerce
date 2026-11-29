@@ -35,7 +35,7 @@ export default function ProductsContent({ products = productsList }) {
       </nav>
 
       <div className="grid grid-cols-1 gap-10 md:grid-cols-[200px_minmax(0,1fr)] md:gap-8 lg:gap-12">
-        <aside aria-label="Product filters" className="md:border-r md:border-black/10 md:pr-6">
+        <aside aria-label="Product filters" className="grid gap-8 sm:grid-cols-2 md:block md:border-r md:border-black/10 md:pr-6">
           <section>
             <h1 className="mb-4 text-lg font-semibold">Shop by Category</h1>
             <ul className="space-y-3">

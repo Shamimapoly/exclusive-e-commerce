@@ -60,16 +60,16 @@ export default function LoginForm() {
       </form>
 
       {notice && (
-        <p role="status" aria-live="polite" className="mt-5 text-sm text-white/70">
+        <p role="status" aria-live="polite" className="mt-5 text-sm text-[#DB4444]">
           {notice}
         </p>
       )}
 
-      <p className="mt-10 text-sm text-white/70">
+      <p className="mt-10 text-sm text-black/70">
         Don&apos;t have an account?{" "}
         <Link
           href="/signup"
-          className="ml-1 border-b border-white/50 pb-1 text-white hover:border-white"
+          className="ml-1 border-b border-black/50 pb-1 text-[#DB4444] hover:border-[#DB4444]"
         >
           Sign up
         </Link>

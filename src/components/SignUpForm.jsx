@@ -177,7 +177,7 @@ export default function SignUpForm() {
         </button>
       </form>
 
-      <p className="mt-8 flex items-center justify-center gap-4 text-base text-black/70">
+      <p className="mt-8 flex flex-wrap items-center justify-center gap-3 text-base text-black/70">
         Already have account?
         <Link
           href="/login"

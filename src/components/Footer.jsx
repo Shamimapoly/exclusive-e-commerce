@@ -8,7 +8,7 @@ const account = [
   { label: "Login / Register", href: "/signup" },
   { label: "Cart", href: "/cart" },
   { label: "Wishlist", href: "/wishlist" },
-  { label: "Shop", href: "/shop" },
+  { label: "Shop", href: "/product" },
 ];
 
 const quickLinks = [
@@ -157,9 +157,9 @@ export default function Footer() {
 
   return (
     <footer className="bg-black text-white">
-      <div className="mx-auto grid max-w-[1170px] grid-cols-1 gap-10 px-4 pb-10 pt-16 sm:grid-cols-2 lg:grid-cols-[1.1fr_1.1fr_.9fr_.9fr_1.1fr] lg:gap-8 lg:pt-20">
+      <div className="mx-auto grid max-w-[1170px] grid-cols-2 gap-x-4 gap-y-10 px-4 pb-10 pt-12 sm:gap-x-6 md:grid-cols-3 md:gap-x-8 lg:grid-cols-[1.1fr_1.1fr_.9fr_.9fr_1.1fr] lg:gap-8 lg:pt-20">
         {/* Subscribe */}
-        <section>
+        <section className="sm:col-span-2 md:col-span-1">
           <h2 className="font-[family-name:var(--font-inter)] text-2xl font-bold tracking-wider">
             Exclusive
           </h2>
@@ -252,7 +252,7 @@ export default function Footer() {
               <DownloadBadge store="App Store" />
             </div>
           </div>
-          <ul className="mt-6 flex items-center gap-6">
+          <ul className="mt-6 flex flex-wrap items-center gap-4 sm:gap-6">
             {socials.map((s) => (
               <li key={s.name}>
                 <a href={s.href} aria-label={s.name} className="block p-1 opacity-90 hover:opacity-100">
