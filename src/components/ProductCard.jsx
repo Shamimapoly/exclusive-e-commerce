@@ -1,0 +1,74 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import StarRating from "./StarRating";
+
+function RoundButton({ label, onClick, pressed, children }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      aria-pressed={pressed}
+      className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white transition-colors hover:bg-black/5"
+    >
+      {children}
+    </button>
+  );
+}
+
+export default function ProductCard({ product, onQuickView }) {
+  const { id, name, image, price, oldPrice, rating, reviews } = product;
+  const href = product.href || `/product/${id}`;
+  const [liked, setLiked] = useState(false);
+
+  return (
+    <article className="w-full">
+      {/* Image box */}
+      <div className="relative aspect-[270/250] w-full overflow-hidden rounded-[4px] bg-[#F5F5F5]">
+        <Link href={href} className="absolute inset-0" aria-label={name}>
+          <Image
+            src={image}
+            alt={name}
+            fill
+            sizes="(min-width: 1024px) 270px, (min-width: 640px) 45vw, 90vw"
+            className="object-contain"
+          />
+        </Link>
+
+        <div className="absolute right-3 top-3 flex flex-col gap-2">
+          <RoundButton label={liked ? "Remove from wishlist" : "Add to wishlist"} pressed={liked} onClick={() => setLiked((v) => !v)}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill={liked ? "#DB4444" : "none"} stroke={liked ? "#DB4444" : "currentColor"} strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 20s-7-4.4-9-9.2C1.8 7.6 3.7 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.3 0 5.2 3.1 4 6.3-2 4.8-9 9.2-9 9.2z" />
+            </svg>
+          </RoundButton>
+          <RoundButton label="Quick view" onClick={() => onQuickView?.(product)}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </RoundButton>
+        </div>
+      </div>
+
+      {/* Info */}
+      <div className="mt-4 space-y-2">
+        <h3 className="text-base font-medium leading-6">
+          <Link href={href} className="hover:underline">{name}</Link>
+        </h3>
+
+        <p className="flex items-center gap-3 text-base font-medium leading-6">
+          <span className="text-[#DB4444]">${price}</span>
+          {oldPrice && <span className="text-black/50 line-through">${oldPrice}</span>}
+        </p>
+
+        <div className="flex items-center gap-2">
+          <StarRating value={rating} />
+          <span className="text-sm font-semibold leading-[21px] text-black/50">({reviews})</span>
+        </div>
+      </div>
+    </article>
+  );
+}
