@@ -1,26 +1,53 @@
 "use client";
 
-import { useState } from "react";
+import { useContext, useState } from "react";
 import Link from "next/link";
 import ProductCard from "./ProductCard";
-import { categories, colors, productsList } from "@/data/productsList";
+import { DataContext } from "@/context/DataContext";
+import { categories, colors } from "@/data/productsList";
 
-export default function ProductsContent({ products = productsList }) {
+const categoryGroups = {
+  "Women's Fashion": [
+    "womens-bags",
+    "womens-dresses",
+    "womens-jewellery",
+    "womens-shoes",
+    "womens-watches",
+  ],
+  "Men's Fashion": ["mens-shirts", "mens-shoes", "mens-watches"],
+  Electronics: ["laptops", "mobile-accessories", "smartphones", "tablets"],
+  "Home & Lifestyle": ["furniture", "home-decoration", "kitchen-accessories"],
+  Medicine: [],
+  "Sports & Outdoor": ["sports-accessories"],
+  "Baby's & Toys": [],
+  "Groceries & Pets": ["groceries"],
+  "Health & Beauty": ["beauty", "fragrances", "skin-care"],
+};
+
+export default function ProductsContent() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [activeColor, setActiveColor] = useState("All");
-  const [sortOrder, setSortOrder] = useState("featured");
+  const [pageSize, setPageSize] = useState(6);
+  const [currentPage, setCurrentPage] = useState(1);
 
-  const visibleProducts = products
+  const { data, loading, error } = useContext(DataContext);
+  const hasColorData = data.some((product) => product.color);
+
+  const visibleProducts = data
     .filter(
       (product) =>
-        (activeCategory === "All" || product.category === activeCategory) &&
-        (activeColor === "All" || product.color === activeColor),
-    )
-    .sort((a, b) => {
-      if (sortOrder === "price-low") return a.price - b.price;
-      if (sortOrder === "price-high") return b.price - a.price;
-      return 0;
-    });
+        (activeCategory === "All" ||
+          categoryGroups[activeCategory]?.includes(product.category)) &&
+        (activeColor === "All" ||
+          !hasColorData ||
+          product.color === activeColor),
+    );
+  const pageCount = Math.max(1, Math.ceil(visibleProducts.length / pageSize));
+  const page = Math.min(currentPage, pageCount);
+  const paginatedProducts = visibleProducts.slice(
+    (page - 1) * pageSize,
+    page * pageSize,
+  );
 
   return (
     <main className="mx-auto w-full max-w-[1170px] flex-1 px-4 pb-16 pt-10 md:pb-20 md:pt-12">
@@ -35,35 +62,22 @@ export default function ProductsContent({ products = productsList }) {
       </nav>
 
       <div className="grid grid-cols-1 gap-10 md:grid-cols-[200px_minmax(0,1fr)] md:gap-8 lg:gap-12">
-        <aside aria-label="Product filters" className="grid gap-8 sm:grid-cols-2 md:block md:border-r md:border-black/10 md:pr-6">
+        <aside aria-label="Product filters" className="grid gap-8 sm:grid-cols-2 md:block">
           <section>
-            <h1 className="mb-4 text-lg font-semibold">Shop by Category</h1>
+            <h1 className="mb-4 text-sm font-semibold">Shop by Category</h1>
             <ul className="space-y-3">
-              <li>
-                <button
-                  type="button"
-                  aria-pressed={activeCategory === "All"}
-                  onClick={() => setActiveCategory("All")}
-                  className={`text-left text-sm transition-colors hover:text-[#DB4444] ${
-                    activeCategory === "All"
-                      ? "font-medium text-[#DB4444]"
-                      : "text-black/80"
-                  }`}
-                >
-                  All Products
-                </button>
-              </li>
               {categories.map((category) => (
                 <li key={category}>
                   <button
                     type="button"
                     aria-pressed={activeCategory === category}
-                    onClick={() =>
+                    onClick={() => {
+                      setCurrentPage(1);
                       setActiveCategory(
                         activeCategory === category ? "All" : category,
-                      )
-                    }
-                    className={`text-left text-sm transition-colors hover:text-[#DB4444] ${
+                      );
+                    }}
+                    className={`text-left text-xs transition-colors hover:text-[#DB4444] ${
                       activeCategory === category
                         ? "font-medium text-[#DB4444]"
                         : "text-black/80"
@@ -77,33 +91,18 @@ export default function ProductsContent({ products = productsList }) {
           </section>
 
           <section className="mt-8">
-            <h2 className="mb-4 text-lg font-semibold">Shop by Color</h2>
+            <h2 className="mb-4 text-sm font-semibold">Shop by Color</h2>
             <ul className="space-y-3">
-              <li>
-                <button
-                  type="button"
-                  aria-pressed={activeColor === "All"}
-                  onClick={() => setActiveColor("All")}
-                  className={`flex items-center gap-2 text-sm transition-colors hover:text-[#DB4444] ${
-                    activeColor === "All" ? "font-medium text-[#DB4444]" : ""
-                  }`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="h-3 w-3 rounded-full border border-black/20 bg-white"
-                  />
-                  All Colors
-                </button>
-              </li>
               {colors.map((color) => (
                 <li key={color.id}>
                   <button
                     type="button"
                     aria-pressed={activeColor === color.id}
-                    onClick={() =>
-                      setActiveColor(activeColor === color.id ? "All" : color.id)
-                    }
-                    className={`flex items-center gap-2 text-sm transition-colors hover:text-[#DB4444] ${
+                    onClick={() => {
+                      setCurrentPage(1);
+                      setActiveColor(activeColor === color.id ? "All" : color.id);
+                    }}
+                    className={`flex items-center gap-2 text-xs transition-colors hover:text-[#DB4444] ${
                       activeColor === color.id
                         ? "font-medium text-[#DB4444]"
                         : "text-black/70"
@@ -111,7 +110,7 @@ export default function ProductsContent({ products = productsList }) {
                   >
                     <span
                       aria-hidden="true"
-                      className="h-3 w-3 rounded-full border border-black/10"
+                      className="h-2 w-2 rounded-full border border-black/10"
                       style={{ backgroundColor: color.hex }}
                     />
                     {color.label}
@@ -123,35 +122,62 @@ export default function ProductsContent({ products = productsList }) {
         </aside>
 
         <section aria-label="Products">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-            <p className="text-sm text-black/60" aria-live="polite">
-              Showing {visibleProducts.length}{" "}
-              {visibleProducts.length === 1 ? "product" : "products"}
-            </p>
-            <label className="flex items-center gap-3 text-sm">
-              <span>Sort by:</span>
+          <div className="mb-6 flex justify-end">
+            <label className="flex items-center gap-3 text-xs">
+              <span>Show:</span>
               <select
-                value={sortOrder}
-                onChange={(event) => setSortOrder(event.target.value)}
+                value={pageSize}
+                onChange={(event) => {
+                  setPageSize(Number(event.target.value));
+                  setCurrentPage(1);
+                }}
                 className="rounded border border-black/20 bg-white px-3 py-2 outline-none focus:border-black"
               >
-                <option value="featured">Featured</option>
-                <option value="price-low">Price: Low to High</option>
-                <option value="price-high">Price: High to Low</option>
+                <option value={6}>6</option>
+                <option value={9}>9</option>
+                <option value={12}>12</option>
               </select>
             </label>
           </div>
 
-          {visibleProducts.length > 0 ? (
-            <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-[30px]">
-              {visibleProducts.map((product) => (
+          {loading ? (
+            <p className="rounded bg-[#F5F5F5] p-6 text-sm text-black/60" role="status">
+              Loading products...
+            </p>
+          ) : error ? (
+            <p className="rounded bg-[#F5F5F5] p-6 text-sm text-red-600" role="alert">
+              {error}
+            </p>
+          ) : visibleProducts.length > 0 ? (
+            <div className="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 md:grid-cols-3 md:gap-x-5">
+              {paginatedProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>
           ) : (
             <p className="rounded bg-[#F5F5F5] p-6 text-sm text-black/60">
-              No products found in this category.
+              No products found with these filters.
             </p>
+          )}
+
+          {!loading && !error && pageCount > 1 && (
+            <nav aria-label="Product pages" className="mt-8 flex justify-center gap-2">
+              {Array.from({ length: pageCount }, (_, index) => index + 1).map(
+                (pageNumber) => (
+                  <button
+                    key={pageNumber}
+                    type="button"
+                    aria-current={pageNumber === page ? "page" : undefined}
+                    onClick={() => setCurrentPage(pageNumber)}
+                    className={`h-8 min-w-8 px-3 text-xs text-white ${
+                      pageNumber === page ? "bg-[#DB4444]" : "bg-black"
+                    }`}
+                  >
+                    {pageNumber}
+                  </button>
+                ),
+              )}
+            </nav>
           )}
         </section>
       </div>

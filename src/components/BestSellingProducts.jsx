@@ -1,8 +1,7 @@
 import SectionHeading from "./SectionHeading";
-import ProductCard from "./ProductCard";
-import { bestSellingProducts } from "@/data/products";
+import ApiProductGrid from "./ApiProductGrid";
 
-export default function BestSellingProducts({ products = bestSellingProducts }) {
+export default function BestSellingProducts() {
   return (
     <section className="mx-auto w-full max-w-[1170px] px-4 py-12 md:py-20">
       <SectionHeading
@@ -11,10 +10,8 @@ export default function BestSellingProducts({ products = bestSellingProducts }) 
         action={{ label: "View All", href: "/shop" }}
       />
 
-      <div className="mt-10 grid grid-cols-1 gap-x-[30px] gap-y-10 sm:grid-cols-2 lg:mt-[60px] lg:grid-cols-4">
-        {products.map((p) => (
-          <ProductCard key={p.id} product={p} />
-        ))}
+      <div className="mt-10 lg:mt-[60px]">
+        <ApiProductGrid limit={4} />
       </div>
     </section>
   );

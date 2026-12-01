@@ -1,6 +1,5 @@
 import Link from "next/link";
 import CheckoutForm from "@/components/CheckoutForm";
-import { initialCartItems } from "@/data/cart";
 
 export const metadata = { title: "Checkout | Exclusive" };
 
@@ -35,7 +34,7 @@ export default function CheckoutPage() {
         <span className="text-black">Checkout</span>
       </nav>
 
-      <CheckoutForm items={initialCartItems} />
+      <CheckoutForm />
     </main>
   );
 }

@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useContext, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { DataContext } from "@/context/DataContext";
 
 const initialBilling = {
   firstName: "",
@@ -36,12 +38,52 @@ function PaymentBadge({ children, className = "" }) {
   );
 }
 
-export default function CheckoutForm({ items }) {
+export default function CheckoutForm() {
+  const { data, loading, error, cartItems } = useContext(DataContext);
   const [billing, setBilling] = useState(initialBilling);
   const [paymentMethod, setPaymentMethod] = useState("cash");
   const [coupon, setCoupon] = useState("");
   const [notice, setNotice] = useState("");
-  const subtotal = items.reduce(
+  const orderItems = cartItems.map((item) => ({
+    product: data.find((product) => product.id === item.productId),
+    quantity: item.quantity,
+  }));
+
+  if (loading) {
+    return <p role="status">Loading checkout products...</p>;
+  }
+
+  if (error) {
+    return (
+      <p role="alert" className="text-red-600">
+        {error}
+      </p>
+    );
+  }
+
+  if (orderItems.some((item) => !item.product)) {
+    return (
+      <p role="alert" className="text-red-600">
+        A checkout product is unavailable.
+      </p>
+    );
+  }
+
+  if (orderItems.length === 0) {
+    return (
+      <section className="text-center">
+        <h1 className="text-2xl font-medium">Your cart is empty</h1>
+        <Link
+          href="/product"
+          className="mt-7 inline-flex h-12 items-center rounded bg-[#DB4444] px-8 text-sm font-medium text-white hover:bg-[#c23a3a]"
+        >
+          Return To Shop
+        </Link>
+      </section>
+    );
+  }
+
+  const subtotal = orderItems.reduce(
     (total, item) => total + item.product.price * item.quantity,
     0,
   );
@@ -118,7 +160,7 @@ export default function CheckoutForm({ items }) {
           Your order
         </h2>
         <ul className="space-y-4">
-          {items.map(({ product, quantity }) => (
+          {orderItems.map(({ product, quantity }) => (
             <li
               key={product.id}
               className="flex items-center justify-between gap-4"

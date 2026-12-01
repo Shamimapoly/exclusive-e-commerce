@@ -11,6 +11,35 @@ const links = [
   { href: "/signup", label: "Sign Up" },
 ];
 
+const iconLinks = [
+  {
+    href: "/wishlist",
+    label: "Wishlist",
+    icon: <path d="M12 20s-7-4.4-9-9.2C1.8 7.6 3.7 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.3 0 5.2 3.1 4 6.3-2 4.8-9 9.2-9 9.2z" />,
+  },
+  {
+    href: "/cart",
+    label: "Cart",
+    icon: (
+      <>
+        <path d="M2 3h3l2.4 12.2a1 1 0 001 .8h9.2a1 1 0 001-.8L20 7H6" />
+        <circle cx="9" cy="20" r="1.3" />
+        <circle cx="17" cy="20" r="1.3" />
+      </>
+    ),
+  },
+  {
+    href: "/account",
+    label: "Account",
+    icon: (
+      <>
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+      </>
+    ),
+  },
+];
+
 function SearchIcon() {
   return (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
@@ -65,7 +94,34 @@ export default function AuthHeader() {
           ))}
         </nav>
 
-        <SearchBox className="hidden w-[243px] lg:flex" />
+        <div className="flex items-center gap-4">
+          <SearchBox className="hidden w-[243px] lg:flex" />
+          <ul className="flex items-center gap-3" aria-label="Account actions">
+            {iconLinks.map((iconLink) => (
+              <li key={iconLink.href}>
+                <Link
+                  href={iconLink.href}
+                  aria-label={iconLink.label}
+                  className="block p-1 transition-opacity hover:opacity-70"
+                >
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    {iconLink.icon}
+                  </svg>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         {/* Mobile toggle */}
         <button

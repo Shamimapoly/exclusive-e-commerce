@@ -1,14 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useContext, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { DataContext } from "@/context/DataContext";
 
 const links = [
   { href: "/", label: "Home" },
   { href: "/contact", label: "Contact" },
   { href: "/about", label: "About" },
-  { href: "/checkout", label: "Checkout" },
   { href: "/signup", label: "Sign Up" },
 ];
 
@@ -31,7 +31,7 @@ const iconLinks = [
   },
   {
     href: "/account",
-    label: "My account",
+    label: "Account",
     icon: (
       <>
         <circle cx="12" cy="8" r="4" />
@@ -43,7 +43,7 @@ const iconLinks = [
 
 function SearchIcon() {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
       <circle cx="11" cy="11" r="7" />
       <path d="M20 20l-3.5-3.5" />
     </svg>
@@ -73,6 +73,8 @@ function SearchBox({ className = "" }) {
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const { cartItems } = useContext(DataContext);
+  const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
 
   const linkClass = (href) =>
     `border-b pb-1 transition-colors ${
@@ -81,13 +83,13 @@ export default function Header() {
 
   return (
     <header className="border-b border-black/30">
-      <div className="mx-auto flex max-w-[1170px] items-center justify-between gap-4 px-4 py-4 md:pb-4 md:pt-10">
-        <Link href="/" className="font-[family-name:var(--font-inter)] text-2xl font-bold tracking-wider">
+      <div className="mx-auto flex max-w-[1170px] items-center justify-between gap-4 px-4 py-4 md:py-5">
+        <Link href="/" className="font-[family-name:var(--font-inter)] text-xl font-bold tracking-wider">
           Exclusive
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-8 md:flex xl:gap-12" aria-label="Main">
+        <nav className="hidden items-center gap-8 text-sm md:flex xl:gap-12" aria-label="Main">
           {links.map((l) => (
             <Link key={l.href} href={l.href} className={linkClass(l.href)}>
               {l.label}
@@ -102,8 +104,17 @@ export default function Header() {
           <ul className="flex items-center gap-3 sm:gap-4">
             {iconLinks.map((i) => (
               <li key={i.href}>
-                <Link href={i.href} aria-label={i.label} className="block p-1 transition-opacity hover:opacity-70">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <Link
+                  href={i.href}
+                  aria-label={i.href === "/cart" ? `${i.label}, ${cartCount} items` : i.label}
+                  className="relative block p-1 transition-opacity hover:opacity-70"
+                >
+                  {i.href === "/cart" && cartCount > 0 && (
+                    <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#DB4444] px-1 text-[10px] text-white">
+                      {cartCount}
+                    </span>
+                  )}
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     {i.icon}
                   </svg>
                 </Link>

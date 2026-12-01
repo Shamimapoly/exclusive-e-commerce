@@ -5,19 +5,18 @@ export const metadata = { title: "Log in | Exclusive" };
 
 export default function LoginPage() {
   return (
-    <main className="mx-auto my-6 grid w-full max-w-[1300px] overflow-hidden sm:my-10 lg:grid-cols-[minmax(0,1fr)_370px] lg:gap-[130px]">
-      <div className="relative min-h-[220px] sm:min-h-[420px] lg:min-h-[650px]">
+    <main className="mb-20 mt-10 grid w-full lg:mb-[160px] lg:grid-cols-[805fr_635fr] lg:mt-[60px]">
+      <div className="relative hidden min-h-[781px] lg:block">
         <Image
           src="/images/signUp.jpg"
-          alt="A shopping cart, smartphone, and shopping bags"
+          alt="Shopping cart with a smartphone and pink shopping bags"
           fill
-          priority
-          sizes="(min-width: 1024px) 61vw, 100vw"
+          sizes="(min-width: 1024px) 56vw, 0px"
           className="object-cover"
         />
       </div>
 
-      <div className="flex min-h-[440px] items-center justify-center px-4 py-12 text-black sm:min-h-[500px] sm:px-12 lg:px-10">
+      <div className="flex items-center justify-center px-4 py-12 text-black lg:py-16">
         <LoginForm />
       </div>
     </main>

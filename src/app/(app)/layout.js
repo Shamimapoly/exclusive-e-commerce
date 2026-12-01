@@ -5,6 +5,7 @@ import TopHeader from "@/components/TopHeader";
 import Footer from "@/components/Footer";
 import AuthHeader from "@/components/AuthHeader";
 import Header from "@/components/Header";
+import { DataProvider } from "@/context/DataContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,11 +29,13 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <TopHeader/>
-        <Suspense fallback={<div className="h-[60px] md:h-[82px]" aria-hidden="true" />}>
-          <Header/>
-        </Suspense>
-        {children}
+        <DataProvider>
+          <TopHeader/>
+          <Suspense fallback={<div className="h-[60px] md:h-[82px]" aria-hidden="true" />}>
+            <Header/>
+          </Suspense>
+          {children}
+        </DataProvider>
         <Footer/>
         </body>
     </html>

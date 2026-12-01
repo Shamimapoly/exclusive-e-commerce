@@ -1,16 +1,48 @@
 "use client";
 
-import { useState } from "react";
+import { useContext, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { initialCartItems } from "@/data/cart";
+import { DataContext } from "@/context/DataContext";
 
 export default function CartContent() {
-  const [items, setItems] = useState(initialCartItems);
+  const {
+    data,
+    loading,
+    error,
+    cartItems,
+    updateCartQuantity,
+    removeFromCart,
+  } = useContext(DataContext);
   const [coupon, setCoupon] = useState("");
   const [notice, setNotice] = useState("");
 
-  const subtotal = items.reduce(
+  const productsInCart = cartItems.map((item) => ({
+    product: data.find((product) => product.id === item.productId),
+    quantity: item.quantity,
+  }));
+
+  if (loading) {
+    return <p role="status">Loading cart products...</p>;
+  }
+
+  if (error) {
+    return (
+      <p role="alert" className="text-red-600">
+        {error}
+      </p>
+    );
+  }
+
+  if (productsInCart.some((item) => !item.product)) {
+    return (
+      <p role="alert" className="text-red-600">
+        A cart product is unavailable.
+      </p>
+    );
+  }
+
+  const subtotal = productsInCart.reduce(
     (total, item) => total + item.product.price * item.quantity,
     0,
   );
@@ -19,20 +51,12 @@ export default function CartContent() {
     const parsedQuantity = Number(quantity);
     if (!Number.isInteger(parsedQuantity) || parsedQuantity < 1) return;
 
-    setItems((current) =>
-      current.map((item) =>
-        item.product.id === productId
-          ? { ...item, quantity: parsedQuantity }
-          : item,
-      ),
-    );
+    updateCartQuantity(productId, parsedQuantity);
     setNotice("");
   }
 
   function removeItem(productId) {
-    setItems((current) =>
-      current.filter((item) => item.product.id !== productId),
-    );
+    removeFromCart(productId);
     setNotice("");
   }
 
@@ -44,7 +68,7 @@ export default function CartContent() {
     );
   }
 
-  if (items.length === 0) {
+  if (productsInCart.length === 0) {
     return (
       <section className="rounded border border-black/10 px-6 py-16 text-center">
         <h1 className="text-2xl font-medium">Your cart is empty</h1>
@@ -71,7 +95,7 @@ export default function CartContent() {
       </div>
 
       <ul className="space-y-5">
-        {items.map(({ product, quantity }) => (
+        {productsInCart.map(({ product, quantity }) => (
           <li
             key={product.id}
             className="grid grid-cols-2 items-center gap-x-4 gap-y-3 rounded px-5 py-4 shadow-[0_1px_13px_rgba(0,0,0,0.05)] md:grid-cols-[minmax(0,2fr)_0.8fr_0.8fr_0.8fr] md:px-6"

@@ -20,14 +20,14 @@ export default function LoginForm() {
 
       <form onSubmit={handleSubmit} className="mt-10 space-y-8">
         <label className="block">
-          <span className="sr-only">Email address</span>
+          <span className="sr-only">Email or phone number</span>
           <input
-            type="email"
-            name="email"
-            autoComplete="email"
+            type="text"
+            name="identifier"
+            autoComplete="username"
             required
             placeholder="Email or Phone Number"
-            className="w-full border-0 border-b border-black bg-transparent px-0 pb-3 text-base text-black outline-none placeholder:text-black focus:border-white"
+            className="w-full border-0 border-b border-black/40 bg-transparent px-0 pb-3 text-base text-black outline-none transition-colors placeholder:text-black/40 focus:border-black"
           />
         </label>
 
@@ -39,7 +39,7 @@ export default function LoginForm() {
             autoComplete="current-password"
             required
             placeholder="Password"
-            className="w-full border-0 border-b border-black bg-transparent px-0 pb-3 text-base text-black outline-none placeholder:text-black focus:border-black"
+            className="w-full border-0 border-b border-black/40 bg-transparent px-0 pb-3 text-base text-black outline-none transition-colors placeholder:text-black/40 focus:border-black"
           />
         </label>
 

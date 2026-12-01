@@ -4,16 +4,28 @@ import Link from "next/link";
 export const metadata = { title: "About Us | Exclusive" };
 
 const stats = [
-  { value: "10.5k", label: "Sellers active on our site", icon: "store" },
-  { value: "33k", label: "Monthly product sales", icon: "sales", featured: true },
-  { value: "45.5k", label: "Customers active on our site", icon: "bag" },
-  { value: "25k", label: "Annual gross sales", icon: "money" },
+  { value: "10.5k", label: "Sellers active our site", icon: "store" },
+  { value: "33k", label: "Monthly product sale", icon: "sales", featured: true },
+  { value: "45.5k", label: "Customer active in our site", icon: "bag" },
+  { value: "25k", label: "Annual gross sale in our site", icon: "money" },
 ];
 
 const team = [
-  { name: "Our Founder", role: "Founder & Chairwoman", initials: "F", tone: "#D8A27D", hair: "#33251F", jacket: "#54728A" },
-  { name: "Managing Director", role: "Managing Director", initials: "M", tone: "#F0C5A6", hair: "#3A2924", jacket: "#292929" },
-  { name: "Product Designer", role: "Product Designer", initials: "D", tone: "#C58F6D", hair: "#30251F", jacket: "#455262" },
+  {
+    name: "Tom Cruise",
+    role: "Founder & Chairman",
+    image: "/images/about2.png",
+  },
+  {
+    name: "Emma Watson",
+    role: "Managing Director",
+    image: "/images/about3.png",
+  },
+  {
+    name: "Will Smith",
+    role: "Product Designer",
+    image: "/images/about5.png",
+  },
 ];
 
 const services = [
@@ -116,34 +128,14 @@ function Icon({ type, className = "" }) {
 
 function TeamPortrait({ member }) {
   return (
-    <div className="aspect-[.86/1] overflow-hidden bg-[#F5F5F5]">
-      <svg
-        viewBox="0 0 280 326"
-        className="h-full w-full"
-        role="img"
-        aria-label={`${member.name} portrait illustration`}
-      >
-        <rect width="280" height="326" fill="#F5F5F5" />
-        <path
-          d="M37 326c4-63 42-96 103-96s99 33 103 96H37z"
-          fill={member.jacket}
-        />
-        <path d="M117 195h46v53h-46z" fill={member.tone} />
-        <ellipse cx="140" cy="127" rx="53" ry="66" fill={member.tone} />
-        <path
-          d="M87 126c-3-50 19-82 57-82 39 0 58 31 52 82-8-10-12-24-14-38-17 13-43 19-91 17-1 9-2 15-4 21z"
-          fill={member.hair}
-        />
-        <path
-          d="M108 142c4 3 8 3 12 0m40 0c4 3 8 3 12 0m-34 25c7 5 15 5 22 0"
-          fill="none"
-          stroke="#563C32"
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-        <path d="m117 236 23 30 23-30" fill="#fff" />
-        <path d="m136 267 4 59 5-59-5-9z" fill="#DB4444" />
-      </svg>
+    <div className="relative aspect-[.86/1] overflow-hidden bg-[#F5F5F5]">
+      <Image
+        src={member.image}
+        alt={`${member.name}, ${member.role}`}
+        fill
+        sizes="(min-width: 768px) 370px, (min-width: 640px) 45vw, 90vw"
+        className="object-cover"
+      />
     </div>
   );
 }
@@ -160,7 +152,7 @@ function SocialLinks() {
 
 export default function AboutPage() {
   return (
-    <main className="mx-auto w-full max-w-[1170px] flex-1 px-4 pb-20 pt-10 md:pt-12">
+    <main className="mx-auto w-full max-w-[1170px] flex-1 px-4 pb-20 pt-10 md:pb-32 md:pt-12">
       <nav aria-label="Breadcrumb" className="mb-10 text-sm text-black/50">
         <Link href="/" className="hover:text-black">
           Home
@@ -178,20 +170,22 @@ export default function AboutPage() {
           </h1>
           <p className="mt-6 text-sm leading-6">
             Launched in 2015, Exclusive is South Asia&apos;s premier online
-            shopping marketplace, with an active presence in Bangladesh. We
-            bring together trusted sellers, popular brands and customers across
-            the region.
+            shopping marketplace, with an active presence in Bangladesh.
+            Supported by tailored marketing, data and service solutions,
+            Exclusive has 10,500 sellers and 300 brands and serves millions of
+            customers across the region.
           </p>
           <p className="mt-5 text-sm leading-6">
-            With more than one million products to explore, Exclusive offers a
-            diverse assortment across categories, supported by tailored
-            marketing, data and service solutions.
+            Exclusive has more than one million products to offer and continues
+            to grow rapidly. We offer a diverse assortment of products across
+            categories, from everyday essentials to the latest trends.
           </p>
         </div>
 
-        <div className="relative aspect-[1.35/1] overflow-hidden rounded-sm bg-[#F5F5F5]">
+        <div className="relative aspect-[376/324] overflow-hidden rounded-sm bg-[#F5F5F5]">
           <Image
-            src="/images/signUp.jpg"
+
+            src="/images/about1.png"
             alt="A shopping cart, smartphone, and shopping bags"
             fill
             priority
@@ -203,31 +197,31 @@ export default function AboutPage() {
 
       <section
         aria-label="Exclusive in numbers"
-        className="mt-16 grid grid-cols-2 gap-4 sm:mt-20 md:grid-cols-4 md:gap-6"
+        className="mt-16 grid grid-cols-2 gap-4 sm:mt-20 md:mt-32 md:grid-cols-4 md:gap-6"
       >
         {stats.map((stat) => (
           <article
             key={stat.label}
-            className={`flex min-h-[150px] flex-col items-center justify-center border border-black/20 px-3 py-5 text-center transition-colors ${
+            className={`flex min-h-[150px] flex-col items-center justify-center border border-black/20 px-3 py-5 text-center transition-colors md:min-h-[230px] ${
               stat.featured
                 ? "border-[#DB4444] bg-[#DB4444] text-white shadow-md"
                 : "bg-white hover:border-[#DB4444]"
             }`}
           >
             <span
-              className={`mb-3 flex h-12 w-12 items-center justify-center rounded-full ${
+              className={`mb-3 flex h-12 w-12 items-center justify-center rounded-full md:h-20 md:w-20 ${
                 stat.featured ? "bg-white/25" : "bg-black/10"
               }`}
             >
               <span
-                className={`flex h-9 w-9 items-center justify-center rounded-full ${
+                className={`flex h-9 w-9 items-center justify-center rounded-full md:h-16 md:w-16 ${
                   stat.featured ? "bg-white text-[#DB4444]" : "bg-black text-white"
                 }`}
               >
-                <Icon type={stat.icon} className="h-5 w-5" />
+                <Icon type={stat.icon} className="h-5 w-5 md:h-8 md:w-8" />
               </span>
             </span>
-            <strong className="text-2xl font-semibold">{stat.value}</strong>
+            <strong className="text-2xl font-semibold md:text-4xl">{stat.value}</strong>
             <span
               className={`mt-1 text-xs ${
                 stat.featured ? "text-white/90" : "text-black/80"
@@ -239,12 +233,12 @@ export default function AboutPage() {
         ))}
       </section>
 
-      <section aria-label="Our team" className="mt-16 sm:mt-20">
+      <section aria-label="Our team" className="mt-16 sm:mt-20 md:mt-32">
         <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-3 md:gap-6">
           {team.map((member) => (
             <article key={member.name}>
               <TeamPortrait member={member} />
-              <h2 className="mt-4 text-2xl font-medium tracking-wide">
+              <h2 className="mt-4 text-2xl font-medium tracking-wide md:text-3xl">
                 {member.name}
               </h2>
               <p className="mt-1 text-sm text-black/70">{member.role}</p>
@@ -266,7 +260,7 @@ export default function AboutPage() {
 
       <section
         aria-label="Our customer promises"
-        className="mx-auto mt-20 grid max-w-[980px] gap-12 md:grid-cols-3 md:gap-6"
+        className="mx-auto mt-20 grid max-w-[980px] gap-12 md:mt-32 md:grid-cols-3 md:gap-6"
       >
         {services.map((service) => (
           <article

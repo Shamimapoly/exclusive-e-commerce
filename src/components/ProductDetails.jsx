@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useContext, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import ProductCard from "./ProductCard";
 import StarRating from "./StarRating";
+import { DataContext } from "@/context/DataContext";
 
 function DeliveryRow({ title, description, children }) {
   return (
@@ -18,12 +19,44 @@ function DeliveryRow({ title, description, children }) {
   );
 }
 
-export default function ProductDetails({ product, relatedProducts }) {
+export default function ProductDetails({ productId }) {
+  const { data, loading, error, addToCart } = useContext(DataContext);
+  const product = data.find((item) => String(item.id) === String(productId));
+  const relatedProducts = data
+    .filter((item) => String(item.id) !== String(productId))
+    .slice(0, 4);
   const [quantity, setQuantity] = useState(1);
   const [notice, setNotice] = useState("");
 
+  if (loading) {
+    return (
+      <main className="mx-auto w-full max-w-[1170px] flex-1 px-4 py-16">
+        <p role="status">Loading product...</p>
+      </main>
+    );
+  }
+
+  if (error) {
+    return (
+      <main className="mx-auto w-full max-w-[1170px] flex-1 px-4 py-16">
+        <p role="alert" className="text-red-600">
+          {error}
+        </p>
+      </main>
+    );
+  }
+
+  if (!product) {
+    return (
+      <main className="mx-auto w-full max-w-[1170px] flex-1 px-4 py-16">
+        <p>Product not found.</p>
+      </main>
+    );
+  }
+
   function handlePurchaseIntent() {
-    setNotice("Cart functionality is not connected yet.");
+    addToCart(product.id);
+    setNotice("Added to cart.");
   }
 
   return (

@@ -19,7 +19,7 @@ export default function SectionHeading({ label, title, action }) {
         {action && (
           <Link
             href={action.href}
-            className="flex h-14 w-full items-center justify-center rounded-[4px] bg-[#DB4444] px-12 text-base font-medium text-white transition-colors hover:bg-[#c23a3a] sm:w-[159px] sm:shrink-0 sm:px-0"
+            className="flex h-11 w-full items-center justify-center rounded-[4px] bg-[#DB4444] px-8 text-sm font-medium text-white transition-colors hover:bg-[#c23a3a] sm:w-[159px] sm:shrink-0 sm:px-0"
           >
             {action.label}
           </Link>

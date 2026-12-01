@@ -1,11 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
-import ProductCard from "@/components/ProductCard";
 import SectionHeading from "@/components/SectionHeading";
 import BestSellingProducts from "@/components/BestSellingProducts";
+import ApiProductGrid from "@/components/ApiProductGrid";
+import ApiFeaturedTiles from "@/components/ApiFeaturedTiles";
+import ApiCategoryNavigation from "@/components/ApiCategoryNavigation";
+import ApiHeroVisual from "@/components/ApiHeroVisual";
 import FlashCountdown from "@/components/FlashCountdown";
-import { bestSellingProducts } from "@/data/products";
-import { categories } from "@/data/productsList";
+import CarouselControls from "@/components/CarouselControls";
 
 const browseCategories = [
   { name: "Phones", icon: "phone" },
@@ -167,63 +168,14 @@ function MusicArtwork() {
   );
 }
 
-function FeaturedTile({ title, subtitle, image, className = "" }) {
-  return (
-    <Link
-      href="/product"
-      className={`group relative flex min-h-[220px] overflow-hidden rounded bg-black p-6 text-white ${className}`}
-    >
-      <Image
-        src={image}
-        alt=""
-        fill
-        sizes="(min-width: 768px) 50vw, 100vw"
-        className="object-contain p-8 opacity-75 transition-transform duration-300 group-hover:scale-105"
-      />
-      <span className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
-      <span className="relative z-10 mt-auto max-w-[220px]">
-        <span className="block text-lg font-semibold">{title}</span>
-        <span className="mt-1 block text-xs text-white/75">{subtitle}</span>
-        <span className="mt-3 inline-block border-b border-white/70 pb-1 text-xs">
-          Shop Now
-        </span>
-      </span>
-    </Link>
-  );
-}
-
 export default function HomePage() {
   return (
     <main className="flex-1">
       <section className="mx-auto max-w-[1170px] px-4 pb-8 pt-6 md:pb-12">
-        <div className="mb-4 flex gap-3 overflow-x-auto pb-2 md:hidden">
-          {categories.slice(0, 6).map((category) => (
-            <Link
-              key={category}
-              href="/product"
-              className="shrink-0 rounded-full bg-[#F5F5F5] px-4 py-2 text-xs"
-            >
-              {category}
-            </Link>
-          ))}
-        </div>
+        <ApiCategoryNavigation mobile />
 
-        <div className="grid min-w-0 gap-6 md:grid-cols-[190px_minmax(0,1fr)]">
-          <aside className="hidden border-r border-black/20 pr-4 md:block">
-            <ul className="space-y-3 pt-1">
-              {categories.map((category) => (
-                <li key={category}>
-                  <Link
-                    href="/product"
-                    className="flex items-center justify-between text-sm transition-colors hover:text-[#DB4444]"
-                  >
-                    {category}
-                    <span aria-hidden="true">›</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </aside>
+        <div className="grid min-w-0 gap-6 md:grid-cols-[250px_minmax(0,1fr)]">
+          <ApiCategoryNavigation />
 
           <div className="relative flex min-h-[300px] items-center overflow-hidden rounded bg-black px-7 py-9 text-white sm:min-h-[360px] sm:px-12">
             <div className="relative z-10 max-w-[330px]">
@@ -231,7 +183,7 @@ export default function HomePage() {
                 <span className="text-2xl" aria-hidden="true">
                   
                 </span>
-                New Season Collection
+                iPhone 14 Series
               </p>
               <h1 className="text-4xl font-semibold leading-tight sm:text-5xl">
                 Up to 10%
@@ -246,18 +198,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="absolute bottom-8 right-7 top-8 hidden w-[38%] items-center justify-center sm:flex">
-              <div className="absolute h-48 w-48 rounded-full bg-fuchsia-500/25 blur-3xl" />
-              <div className="relative h-[260px] w-[145px] rotate-[-9deg] rounded-[30px] border-[5px] border-[#555] bg-gradient-to-br from-fuchsia-500 via-purple-950 to-black p-2 shadow-2xl">
-                <div className="absolute left-1/2 top-2 z-10 h-3 w-16 -translate-x-1/2 rounded-full bg-black" />
-                <div className="flex h-full flex-col justify-end rounded-[23px] bg-gradient-to-t from-black/90 via-purple-950/20 to-fuchsia-400/40 p-3">
-                  <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-black/50 text-xs text-white/80">
-                    14
-                  </span>
-                  <span className="h-1 w-16 rounded-full bg-white/70" />
-                </div>
-              </div>
-            </div>
+            <ApiHeroVisual />
 
             <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
               {[0, 1, 2, 3, 4].map((dot) => (
@@ -276,12 +217,17 @@ export default function HomePage() {
       <section className="mx-auto max-w-[1170px] border-b border-black/10 px-4 pb-14 pt-8 md:pb-16">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading label="Today's" title="Flash Sales" />
-          <FlashCountdown />
+          <div className="flex items-center justify-between gap-5">
+            <FlashCountdown />
+            <CarouselControls targetId="flash-sales-products" />
+          </div>
         </div>
-        <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-[30px]">
-          {bestSellingProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
+        <div className="mt-8">
+          <ApiProductGrid
+            id="flash-sales-products"
+            limit={8}
+            carousel
+          />
         </div>
         <div className="mt-10 text-center">
           <Link
@@ -294,8 +240,14 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto max-w-[1170px] border-b border-black/10 px-4 py-14 md:py-16">
-        <SectionHeading label="Categories" title="Browse By Category" />
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6 md:gap-4">
+        <div className="flex items-end justify-between gap-4">
+          <SectionHeading label="Categories" title="Browse By Category" />
+          <CarouselControls targetId="browse-categories" />
+        </div>
+        <div
+          id="browse-categories"
+          className="mt-8 grid auto-cols-[160px] grid-flow-col gap-3 overflow-x-auto pb-2 md:gap-4"
+        >
           {browseCategories.map((category) => (
             <Link
               key={category.name}
@@ -352,45 +304,23 @@ export default function HomePage() {
         <SectionHeading
           label="Our Products"
           title="Explore Our Products"
-          action={{ label: "View All", href: "/product" }}
         />
-        <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-[30px]">
-          {bestSellingProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
+        <div className="mt-8">
+          <ApiProductGrid limit={8} pages />
+        </div>
+        <div className="mt-10 text-center">
+          <Link
+            href="/product"
+            className="inline-flex h-12 items-center rounded bg-[#DB4444] px-8 text-sm font-medium text-white transition-colors hover:bg-[#c23a3a]"
+          >
+            View All Products
+          </Link>
         </div>
       </section>
 
       <section className="mx-auto max-w-[1170px] px-4 pb-14 md:pb-16">
         <SectionHeading label="Featured" title="New Arrivals" />
-        <div className="mt-8 grid gap-4 md:grid-cols-2">
-          <FeaturedTile
-            title="The North Coat"
-            subtitle="Stay warm with timeless style."
-            image={bestSellingProducts[0].image}
-            className="min-h-[420px]"
-          />
-          <div className="grid gap-4 sm:grid-cols-2">
-            <FeaturedTile
-              title="Travel in Style"
-              subtitle="Room for every adventure."
-              image={bestSellingProducts[1].image}
-              className="sm:col-span-2"
-            />
-            <FeaturedTile
-              title="Smart Cooling"
-              subtitle="Built for performance."
-              image={bestSellingProducts[2].image}
-              className="min-h-[190px]"
-            />
-            <FeaturedTile
-              title="Organize Your Space"
-              subtitle="Simple, functional storage."
-              image={bestSellingProducts[3].image}
-              className="min-h-[190px]"
-            />
-          </div>
-        </div>
+        <ApiFeaturedTiles />
       </section>
 
       <section
