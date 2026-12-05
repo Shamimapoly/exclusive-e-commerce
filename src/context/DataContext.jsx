@@ -10,8 +10,9 @@ export function DataProvider({ children }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [cartItems, setCartItems] = useState([]);
+  const [wishlistItems, setWishlistItems] = useState([]);
 
-  function addToCart(productId) {
+  function addToCart(productId, quantity = 1) {
     setCartItems((currentItems) => {
       const existingItem = currentItems.find(
         (item) => item.productId === productId,
@@ -20,12 +21,12 @@ export function DataProvider({ children }) {
       if (existingItem) {
         return currentItems.map((item) =>
           item.productId === productId
-            ? { ...item, quantity: item.quantity + 1 }
+            ? { ...item, quantity: item.quantity + quantity }
             : item,
         );
       }
 
-      return [...currentItems, { productId, quantity: 1 }];
+      return [...currentItems, { productId, quantity }];
     });
   }
 
@@ -43,6 +44,20 @@ export function DataProvider({ children }) {
     );
   }
 
+  function toggleWishlist(productId) {
+    setWishlistItems((currentItems) =>
+      currentItems.includes(productId)
+        ? currentItems.filter((id) => id !== productId)
+        : [...currentItems, productId],
+    );
+  }
+
+  function removeFromWishlist(productId) {
+    setWishlistItems((currentItems) =>
+      currentItems.filter((id) => id !== productId),
+    );
+  }
+
   useEffect(() => {
     let cancelled = false;
 
@@ -57,6 +72,12 @@ export function DataProvider({ children }) {
           id: product.id,
           name: product.title,
           image: product.thumbnail,
+          images:
+            Array.isArray(product.images) && product.images.length > 0
+              ? product.images.filter(
+                  (image) => typeof image === "string" && image.length > 0,
+                )
+              : [product.thumbnail],
           price: product.price,
           oldPrice:
             product.discountPercentage > 0 &&
@@ -103,6 +124,9 @@ export function DataProvider({ children }) {
         addToCart,
         updateCartQuantity,
         removeFromCart,
+        wishlistItems,
+        toggleWishlist,
+        removeFromWishlist,
       }}
     >
       {children}
