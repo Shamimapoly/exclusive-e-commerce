@@ -51,8 +51,8 @@ const socials = [
   },
 ];
 
-const headingClass = "mb-6 text-xl font-medium";
-const linkClass = "block py-1 text-base opacity-90 transition-opacity hover:opacity-100 hover:underline";
+const headingClass = "mb-4 text-base font-medium sm:mb-6 sm:text-xl";
+const linkClass = "block py-1 text-xs opacity-90 transition-opacity hover:opacity-100 hover:underline sm:text-base";
 
 function AppQrCode() {
   const modules = Array.from({ length: 21 }, (_, y) =>
@@ -157,14 +157,14 @@ export default function Footer() {
 
   return (
     <footer className="bg-black text-white">
-      <div className="mx-auto grid max-w-[1170px] grid-cols-2 gap-x-4 gap-y-10 px-4 pb-10 pt-12 sm:gap-x-6 md:grid-cols-3 md:gap-x-8 lg:grid-cols-[1.1fr_1.1fr_.9fr_.9fr_1.1fr] lg:gap-8 lg:pt-20">
+      <div className="mx-auto grid max-w-[1170px] grid-cols-2 justify-items-stretch gap-x-5 gap-y-8 px-5 py-10 text-center sm:gap-x-8 sm:gap-y-10 sm:px-6 sm:py-12 sm:text-left lg:grid-cols-[1.1fr_1.1fr_.9fr_.9fr_1.1fr] lg:gap-8 lg:px-0 lg:pb-10 lg:pt-20">
         {/* Subscribe */}
-        <section className="sm:col-span-2 md:col-span-1">
-          <h2 className="font-[family-name:var(--font-inter)] text-2xl font-bold tracking-wider">
+        <section className="w-full">
+          <h2 className="font-[family-name:var(--font-geist-sans)] text-xl font-bold tracking-wider sm:text-2xl">
             Exclusive
           </h2>
-          <h3 className="mb-6 mt-6 text-xl font-medium">Subscribe</h3>
-          <p className="mb-4 text-base">Get 10% off your first order</p>
+          <h3 className="mb-4 mt-4 text-base font-medium sm:mb-6 sm:mt-6 sm:text-xl">Subscribe</h3>
+          <p className="mb-3 text-xs sm:mb-4 sm:text-base">Get 10% off your first order</p>
           <form
             onSubmit={(event) => {
               event.preventDefault();
@@ -172,14 +172,14 @@ export default function Footer() {
                 "Newsletter sign-up is not connected yet.",
               );
             }}
-            className="flex w-full max-w-[217px] items-center rounded border-[1.5px] border-white px-4 py-3 focus-within:ring-2 focus-within:ring-white/60"
+            className="mx-auto flex w-full max-w-[217px] items-center rounded border-[1.5px] border-white px-4 py-2.5 focus-within:ring-2 focus-within:ring-white/60 sm:mx-0 sm:py-3"
           >
             <input
               type="email"
               required
               placeholder="Enter your email"
               aria-label="Email address"
-              className="w-full min-w-0 bg-transparent text-base outline-none placeholder:text-white/40"
+              className="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-white/40 sm:text-base"
             />
             <button type="submit" aria-label="Subscribe" className="shrink-0">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
@@ -189,16 +189,16 @@ export default function Footer() {
             </button>
           </form>
           {subscriptionNotice && (
-            <p role="status" aria-live="polite" className="mt-2 max-w-[217px] text-xs text-white/70">
+            <p role="status" aria-live="polite" className="mx-auto mt-2 max-w-[217px] text-[10px] text-white/70 sm:mx-0 sm:text-xs">
               {subscriptionNotice}
             </p>
           )}
         </section>
 
         {/* Support */}
-        <section>
+        <section className="w-full">
           <h3 className={headingClass}>Support</h3>
-          <address className="space-y-4 not-italic">
+          <address className="space-y-3 text-xs not-italic sm:space-y-4 sm:text-base">
             <p>
               111 Bijoy sarani, Dhaka,
               <br />
@@ -218,7 +218,7 @@ export default function Footer() {
         </section>
 
         {/* Account */}
-        <nav aria-label="Account">
+        <nav aria-label="Account" className="w-full">
           <h3 className={headingClass}>Account</h3>
           <ul className="space-y-3">
             {account.map((l) => (
@@ -230,7 +230,7 @@ export default function Footer() {
         </nav>
 
         {/* Quick Link */}
-        <nav aria-label="Quick links">
+        <nav aria-label="Quick links" className="w-full">
           <h3 className={headingClass}>Quick Link</h3>
           <ul className="space-y-3">
             {quickLinks.map((l) => (
@@ -242,21 +242,21 @@ export default function Footer() {
         </nav>
 
         {/* Download App */}
-        <section>
-          <h3 className="mb-4 text-xl font-medium">Download App</h3>
-          <p className="mb-2 text-xs font-medium text-white/70">Save $3 with App New User Only</p>
-          <div className="flex items-center gap-2">
+        <section className="col-span-2 w-full justify-self-center text-center sm:text-center lg:col-span-1 lg:justify-self-stretch lg:text-left">
+          <h3 className="mb-3 text-base font-medium sm:mb-4 sm:text-xl">Download App</h3>
+          <p className="mb-2 text-[10px] font-medium text-white/70 sm:text-xs">Save $3 with App New User Only</p>
+          <div className="flex items-center justify-center gap-2 lg:justify-start">
             <AppQrCode />
             <div className="flex flex-col gap-2">
               <DownloadBadge store="Google Play" />
               <DownloadBadge store="App Store" />
             </div>
           </div>
-          <ul className="mt-6 flex flex-wrap items-center gap-4 sm:gap-6">
+          <ul className="mt-5 flex flex-wrap items-center justify-center gap-4 sm:mt-6 sm:gap-6 lg:justify-start">
             {socials.map((s) => (
               <li key={s.name}>
                 <a href={s.href} aria-label={s.name} className="block p-1 opacity-90 hover:opacity-100">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true">
                     {s.path}
                   </svg>
                 </a>
@@ -267,8 +267,8 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10 py-4">
-        <p className="flex items-center justify-center gap-2 px-4 text-center text-base text-white/30">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+        <p className="flex items-center justify-center gap-2 px-4 text-center text-[10px] text-white/30 sm:text-xs md:text-base">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true">
             <circle cx="12" cy="12" r="9" />
             <path d="M15 9.5a3.5 3.5 0 100 5" strokeLinecap="round" />
           </svg>

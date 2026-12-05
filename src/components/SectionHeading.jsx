@@ -13,7 +13,7 @@ export default function SectionHeading({ label, title, action }) {
       </div>
 
       <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <h2 className="font-[family-name:var(--font-inter)] text-2xl font-semibold leading-[48px] tracking-[0.04em] sm:text-4xl">
+        <h2 className="font-[family-name:var(--font-geist-sans)] text-2xl font-semibold leading-[48px] tracking-[0.04em] sm:text-4xl">
           {title}
         </h2>
         {action && (

@@ -41,7 +41,7 @@ export default function FlashCountdown() {
   ];
 
   return (
-    <div className="flex items-center gap-3 sm:gap-5">
+    <div className="flex items-center gap-3 text-black sm:gap-5">
       {units.map((unit, index) => (
         <div key={unit.label} className="flex items-end gap-3 sm:gap-5">
           <div className="text-center">

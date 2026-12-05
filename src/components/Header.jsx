@@ -56,7 +56,7 @@ function SearchBox({ className = "" }) {
     <form
       role="search"
       onSubmit={(e) => e.preventDefault()}
-      className={`items-center rounded bg-[#F5F5F5] py-[7px] pl-5 pr-3 ${className}`}
+      className={`h-[38px] items-center rounded bg-[#F5F5F5] pl-5 pr-4 ${className}`}
     >
       <input
         type="search"
@@ -85,7 +85,7 @@ export default function Header() {
   return (
     <header className="border-b border-black/30">
       <div className="mx-auto flex max-w-[1170px] items-center justify-between gap-4 px-4 py-4 md:py-5">
-        <Link href="/" className="font-[family-name:var(--font-inter)] text-xl font-bold tracking-wider">
+        <Link href="/" className="font-[family-name:var(--font-geist-sans)] text-xl font-bold tracking-wider">
           Exclusive
         </Link>
 
@@ -99,7 +99,7 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-4 lg:gap-6">
-          <SearchBox className="hidden w-[243px] lg:flex" />
+          <SearchBox className="hidden w-[244px] lg:flex" />
 
           {/* Wishlist, cart, account */}
           <ul className="flex items-center gap-3 sm:gap-4">
@@ -111,19 +111,24 @@ export default function Header() {
                   className="relative block p-1 transition-opacity hover:opacity-70"
                 >
                   {i.href === "/cart" && cartCount > 0 && (
-                    <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#DB4444] px-1 text-[10px] text-white">
+                    <span className="absolute -right-1 -top-1 flex h-3.5 min-w-[14px] items-center justify-center rounded-full bg-[#DB4444] px-1 text-[8px] text-white sm:h-4 sm:min-w-4 sm:text-[10px]">
                       {cartCount}
                     </span>
                   )}
                   <svg
-                    width={i.href === "/account" || i.href === "/cart" ? "32" : "22"}
-                    height={i.href === "/account" || i.href === "/cart" ? "32" : i.href === "/wishlist" ? "20" : "22"}
+                    width={i.href === "/wishlist" ? "22" : "32"}
+                    height={i.href === "/wishlist" ? "20" : "32"}
                     viewBox={i.href === "/wishlist" ? "0 0 22 20" : i.href === "/account" || i.href === "/cart" ? "0 0 32 32" : "0 0 24 24"}
                     fill="none"
                     stroke="currentColor"
                     strokeWidth={i.href === "/account" || i.href === "/cart" || i.href === "/wishlist" ? "1.5" : "1.6"}
                     strokeLinecap="round"
                     strokeLinejoin="round"
+                    className={
+                      i.href === "/wishlist"
+                        ? "h-[16px] w-[18px] sm:h-[18px] sm:w-[20px] lg:h-5 lg:w-[22px]"
+                        : "h-5 w-5 sm:h-6 sm:w-6 lg:h-8 lg:w-8"
+                    }
                     aria-hidden="true"
                   >
                     {i.icon}
@@ -164,7 +169,7 @@ export default function Header() {
 
       {/* Tablet search row (lg shows it inline) */}
       <div className="hidden px-4 pb-4 md:block lg:hidden">
-        <SearchBox className="ml-auto flex w-[243px]" />
+        <SearchBox className="ml-auto flex w-[244px]" />
       </div>
     </header>
   );

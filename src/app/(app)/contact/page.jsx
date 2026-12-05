@@ -42,7 +42,7 @@ function ContactIcon({ type }) {
 
 export default function ContactPage() {
   return (
-    <main className="mx-auto w-full max-w-[1170px] flex-1 px-4 pb-16 pt-10 md:pb-20 md:pt-12">
+    <main className="mx-auto w-full max-w-[1170px] flex-1 px-4 pb-16 pt-10 md:pb-20 md:pt-12 lg:px-0">
       <nav aria-label="Breadcrumb" className="mb-10 text-sm text-black/50">
         <Link href="/" className="hover:text-black">
           Home
@@ -53,10 +53,10 @@ export default function ContactPage() {
         <span className="text-black">Contact</span>
       </nav>
 
-      <div className="grid gap-8 md:grid-cols-[200px_minmax(0,1fr)] lg:gap-4">
-        <aside className="rounded bg-white p-6 shadow-[0_1px_13px_rgba(0,0,0,0.05)] sm:p-8">
+      <div className="grid gap-6 md:grid-cols-[280px_minmax(0,1fr)] md:gap-6 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-[30px]">
+        <aside className="rounded bg-white p-6 shadow-[0_1px_13px_rgba(0,0,0,0.05)] sm:p-8 lg:px-9 lg:py-10">
           <section>
-            <div className="mb-5 flex items-center gap-4">
+            <div className="mb-5 flex items-center gap-4 lg:mb-6">
               <ContactIcon type="phone" />
               <h1 className="text-base font-medium">Call To Us</h1>
             </div>
@@ -71,18 +71,18 @@ export default function ContactPage() {
             </p>
           </section>
 
-          <hr className="my-6 border-black/30" />
+          <hr className="my-6 border-black/30 lg:my-8" />
 
           <section>
-            <div className="mb-5 flex items-center gap-4">
+            <div className="mb-5 flex items-center gap-4 lg:mb-6">
               <ContactIcon type="email" />
               <h2 className="text-base font-medium">Write To Us</h2>
             </div>
             <p className="text-sm leading-5">
               Fill out our form and we will contact you within 24 hours.
             </p>
-            <p className="mt-3 text-sm">
-              Email:{" "}
+            <p className="mt-3 text-sm lg:mt-5">
+              Emails:{" "}
               <a
                 href="mailto:customer@exclusive.com"
                 className="break-all hover:underline"
@@ -90,8 +90,8 @@ export default function ContactPage() {
                 customer@exclusive.com
               </a>
             </p>
-            <p className="mt-2 text-sm">
-              Email:{" "}
+            <p className="mt-2 text-sm lg:mt-4">
+              Emails:{" "}
               <a
                 href="mailto:support@exclusive.com"
                 className="break-all hover:underline"

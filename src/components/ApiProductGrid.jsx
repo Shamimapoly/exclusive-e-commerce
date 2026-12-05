@@ -10,6 +10,7 @@ export default function ApiProductGrid({
   id,
   carousel = false,
   pages = false,
+  arrowVariant = "chevron",
 }) {
   const { data, loading, error } = useContext(DataContext);
   const [pageIndex, setPageIndex] = useState(0);
@@ -58,6 +59,7 @@ export default function ApiProductGrid({
               )
             }
             onNext={() => setPageIndex((current) => (current + 1) % pageCount)}
+            arrowVariant={arrowVariant}
           />
         </div>
       )}
@@ -65,7 +67,7 @@ export default function ApiProductGrid({
         id={id}
         className={
           carousel
-            ? "grid auto-cols-[minmax(240px,calc((100%-90px)/4))] grid-flow-col gap-x-[30px] overflow-x-auto pb-2"
+            ? "grid auto-cols-[minmax(240px,calc((100%-90px)/4))] grid-flow-col gap-x-[30px] overflow-x-auto pb-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
             : "grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-[30px]"
         }
       >

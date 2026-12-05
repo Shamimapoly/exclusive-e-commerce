@@ -16,9 +16,9 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded bg-white p-6 shadow-[0_1px_13px_rgba(0,0,0,0.05)] sm:p-8"
+      className="rounded bg-white p-6 shadow-[0_1px_13px_rgba(0,0,0,0.05)] sm:p-8 lg:px-8 lg:pb-10 lg:pt-10"
     >
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <input
           type="text"
           name="name"
@@ -53,10 +53,10 @@ export default function ContactForm() {
         required
         placeholder="Your Message"
         aria-label="Your message"
-        className="mt-5 min-h-[150px] w-full resize-y rounded bg-[#F5F5F5] px-4 py-3 text-sm outline-none transition-shadow placeholder:text-black/40 focus:ring-2 focus:ring-[#DB4444]/40 sm:min-h-[185px]"
+        className="mt-6 min-h-[160px] w-full resize-none rounded bg-[#F5F5F5] px-4 py-3 text-sm outline-none transition-shadow placeholder:text-black/40 focus:ring-2 focus:ring-[#DB4444]/40 sm:mt-8 sm:min-h-[190px] lg:h-[208px] lg:min-h-[208px]"
       />
 
-      <div className="mt-5 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+      <div className="mt-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center lg:mt-8">
         {notice ? (
           <p role="status" aria-live="polite" className="text-sm text-[#DB4444]">
             {notice}
@@ -66,7 +66,7 @@ export default function ContactForm() {
         )}
         <button
           type="submit"
-          className="min-h-12 w-full rounded bg-[#DB4444] px-8 text-sm font-medium text-white transition-colors hover:bg-[#c23a3a] sm:w-auto"
+          className="h-14 w-full rounded bg-[#DB4444] px-8 text-sm font-medium text-white transition-colors hover:bg-[#c23a3a] sm:w-[215px]"
         >
           Send Message
         </button>

@@ -1,9 +1,12 @@
 "use client";
 
+import DirectionalArrow from "./DirectionalArrow";
+
 export default function CarouselControls({
   targetId,
   onPrevious,
   onNext,
+  arrowVariant = "chevron",
 }) {
   function scroll(direction) {
     const carousel = document.getElementById(targetId);
@@ -29,23 +32,27 @@ export default function CarouselControls({
           }
           className="flex h-[38px] w-[38px] items-center justify-center rounded-full bg-[#F5F5F5] text-black transition-colors hover:bg-[#DB4444] hover:text-white"
         >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            {direction < 0 ? (
-              <path d="m15 18-6-6 6-6" />
-            ) : (
-              <path d="m9 18 6-6-6-6" />
-            )}
-          </svg>
+          {arrowVariant === "line" ? (
+            <DirectionalArrow direction={direction < 0 ? "left" : "right"} />
+          ) : (
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              {direction < 0 ? (
+                <path d="m15 18-6-6 6-6" />
+              ) : (
+                <path d="m9 18 6-6-6-6" />
+              )}
+            </svg>
+          )}
         </button>
       ))}
     </div>

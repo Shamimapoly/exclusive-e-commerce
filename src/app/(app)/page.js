@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import DirectionalArrow from "@/components/DirectionalArrow";
 import SectionHeading from "@/components/SectionHeading";
 import BestSellingProducts from "@/components/BestSellingProducts";
 import ApiProductGrid from "@/components/ApiProductGrid";
@@ -137,34 +139,32 @@ function ServiceIcon({ type }) {
 
 function MusicArtwork() {
   return (
-    <div className="relative flex h-48 items-center justify-center sm:h-full">
-      <div className="absolute h-48 w-48 rounded-full bg-[#00FF66]/10 blur-2xl" />
-      <svg
-        viewBox="0 0 260 220"
-        className="relative h-full max-h-[220px] w-full max-w-[260px]"
-        role="img"
-        aria-label="Illustration of a portable speaker"
-      >
-        <defs>
-          <linearGradient id="speaker-shell" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0" stopColor="#383838" />
-            <stop offset="1" stopColor="#090909" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M39 62c0-15 12-27 27-27h128c15 0 27 12 27 27v96c0 15-12 27-27 27H66c-15 0-27-12-27-27z"
-          fill="url(#speaker-shell)"
-          stroke="#666"
-          strokeWidth="3"
+    <>
+      <div className="relative mt-8 h-[250px] w-full sm:h-[320px] lg:hidden">
+        <Image
+          src="/images/music-speaker-hero.png"
+          alt="JBL portable speaker"
+          fill
+          sizes="100vw"
+          className="object-contain object-right"
         />
-        <circle cx="111" cy="110" r="42" fill="#121212" stroke="#606060" strokeWidth="5" />
-        <circle cx="111" cy="110" r="27" fill="#242424" stroke="#393939" strokeWidth="4" />
-        <circle cx="174" cy="110" r="26" fill="#111" stroke="#555" strokeWidth="4" />
-        <circle cx="174" cy="110" r="13" fill="#252525" />
-        <path d="M72 160h116" stroke="#00FF66" strokeWidth="3" strokeLinecap="round" />
-        <circle cx="81" cy="160" r="3" fill="#00FF66" />
-      </svg>
-    </div>
+      </div>
+      <div
+        className="absolute inset-y-0 right-[-6px] hidden w-[63%] lg:block"
+        style={{
+          clipPath:
+            "polygon(15.8% 49%, 16.2% 45%, 17.3% 41%, 19.5% 36.5%, 22.2% 32%, 25.3% 28%, 28.9% 24.5%, 32.9% 21.5%, 37.3% 19.2%, 41.8% 17.8%, 46.6% 17%, 52.1% 17.5%, 57.5% 18.8%, 62.9% 21%, 67.7% 24%, 72.3% 28.5%, 76.4% 33%, 79.9% 38%, 83.3% 43.5%, 86.7% 48%, 89.6% 52.5%, 91.8% 57%, 92.5% 61%, 91.8% 66%, 90% 70.5%, 87.4% 75%, 84% 78%, 79.9% 80.2%, 75.3% 81.4%, 70.5% 80.8%, 65.9% 79.4%, 61.2% 77.6%, 56.6% 75.8%, 52.1% 74.4%, 47.7% 73%, 43.6% 71.2%, 39.6% 69.4%, 35.8% 67.2%, 32.1% 64.8%, 28.8% 61.8%, 25.8% 58.6%, 23% 55.6%, 20.5% 52.6%, 18.6% 50.4%, 16.8% 49%)",
+        }}
+      >
+        <Image
+          src="/images/music-speaker-hero.png"
+          alt="JBL portable speaker"
+          fill
+          sizes="63vw"
+          className="object-contain object-right"
+        />
+      </div>
+    </>
   );
 }
 
@@ -177,12 +177,19 @@ export default function HomePage() {
         <div className="grid min-w-0 gap-6 md:grid-cols-[250px_minmax(0,1fr)]">
           <ApiCategoryNavigation />
 
-          <div className="relative flex min-h-[300px] items-center overflow-hidden rounded bg-black px-7 py-9 text-white sm:min-h-[360px] sm:px-12">
-            <div className="relative z-10 max-w-[330px]">
-              <p className="mb-4 flex items-center gap-3 text-sm text-white/80">
-                <span className="text-2xl" aria-hidden="true">
-                  
-                </span>
+          <div className="relative flex min-h-[280px] items-center overflow-hidden rounded bg-black px-7 py-8 text-white sm:px-12 sm:py-5 lg:min-h-[344px] lg:pl-[53px]">
+            <div className="relative z-10 max-w-[330px] lg:translate-y-2">
+              <p className="mb-8 flex items-center gap-5 text-base text-white">
+                <svg
+                  width="44"
+                  height="44"
+                  viewBox="0 0 32 32"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M16.4 8.3c-1.7 0-3.4-1.3-5.5-1.3-4 0-7.3 3.7-7.3 8.9 0 3.4 1.3 7 3 9.5 1.1 1.7 2.5 3.4 4.2 3.4 1.4 0 2.3-.9 4.7-.9 2.5 0 3.2.9 4.7.9 1.8 0 3.1-1.6 4.3-3.4 1-1.5 1.6-2.9 2.3-4.6-5.8-2.2-5.8-9.5.6-11.9-1.4-2.3-3.4-3.5-5.7-3.5-2.1 0-3.5 1.2-5.3 1.2Z" />
+                  <path d="M20.2 5.2c1.2-1.5 1.8-3.1 1.7-4.7-1.8.1-3.8 1.3-5 2.8-1 1.2-1.8 2.9-1.6 4.5 1.8.1 3.7-.9 4.9-2.6Z" />
+                </svg>
                 iPhone 14 Series
               </p>
               <h1 className="text-4xl font-semibold leading-tight sm:text-5xl">
@@ -192,42 +199,30 @@ export default function HomePage() {
               </h1>
               <Link
                 href="/product"
-                className="mt-6 inline-flex items-center gap-2 border-b border-white/80 pb-1 text-sm hover:border-white"
+                className="mt-5 inline-flex items-center gap-3 text-base"
               >
-                Shop Now <span aria-hidden="true">→</span>
+                <span className="border-b border-white/80 pb-1 transition-colors hover:border-white">
+                  Shop Now
+                </span>
+                <DirectionalArrow direction="right" />
               </Link>
             </div>
 
             <ApiHeroVisual />
-
-            <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
-              {[0, 1, 2, 3, 4].map((dot) => (
-                <span
-                  key={dot}
-                  className={`h-2 w-2 rounded-full ${
-                    dot === 2 ? "bg-[#DB4444] ring-2 ring-white" : "bg-white/50"
-                  }`}
-                />
-              ))}
-            </div>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1170px] border-b border-black/10 px-4 pb-14 pt-8 md:pb-16">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <section className="mx-auto max-w-[1170px] border-b border-black/10 px-4 pb-14 pt-0 md:pb-16 lg:px-0">
+        <div className="grid grid-cols-1 items-end gap-6 sm:grid-cols-[minmax(0,1fr)_auto_auto] lg:grid-cols-[276px_auto_1fr]">
           <SectionHeading label="Today's" title="Flash Sales" />
-          <div className="flex items-center justify-between gap-5">
-            <FlashCountdown />
-            <CarouselControls targetId="flash-sales-products" />
+          <FlashCountdown />
+          <div className="justify-self-start sm:justify-self-end">
+            <CarouselControls targetId="flash-sales-products" arrowVariant="line" />
           </div>
         </div>
-        <div className="mt-8">
-          <ApiProductGrid
-            id="flash-sales-products"
-            limit={8}
-            carousel
-          />
+        <div className="mt-11">
+          <ApiProductGrid id="flash-sales-products" limit={8} carousel />
         </div>
         <div className="mt-10 text-center">
           <Link
@@ -242,7 +237,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-[1170px] border-b border-black/10 px-4 py-14 md:py-16">
         <div className="flex items-end justify-between gap-4">
           <SectionHeading label="Categories" title="Browse By Category" />
-          <CarouselControls targetId="browse-categories" />
+          <CarouselControls targetId="browse-categories" arrowVariant="line" />
         </div>
         <div
           id="browse-categories"
@@ -268,32 +263,37 @@ export default function HomePage() {
       <BestSellingProducts />
 
       <section className="mx-auto max-w-[1170px] px-4 py-4">
-        <div className="grid items-center gap-6 overflow-hidden rounded bg-[#090909] px-7 py-8 text-white sm:grid-cols-2 sm:px-12 sm:py-10">
-          <div className="relative z-10">
-            <p className="text-sm font-semibold text-[#00FF66]">Categories</p>
-            <h2 className="mt-4 text-3xl font-semibold leading-tight sm:text-4xl">
+        <div className="relative mx-[-16px] flex min-h-[560px] flex-col justify-center overflow-hidden bg-black bg-[radial-gradient(ellipse_400px_420px_at_70%_56%,#3a3a3a_0%,#202020_50%,#141414_75%,#000_100%)] px-7 py-12 text-white sm:px-10 lg:h-[500px] lg:min-h-[500px] lg:px-14 lg:py-0">
+          <div className="relative z-10 w-full max-w-[470px]">
+            <p className="text-base font-semibold leading-6 text-[#00FF66]">
+              Categories
+            </p>
+            <h2 className="mt-8 text-[30px] font-semibold leading-[1.25] sm:text-4xl lg:text-[55px] lg:leading-[1.09]">
               Enhance Your
               <br />
               Music Experience
             </h2>
-            <div className="mt-5 flex gap-3">
-              {["24", "7", "30"].map((item, index) => (
+            <div className="mt-8 flex flex-wrap gap-3 sm:gap-5">
+              {[
+                { value: "23", label: "Hours" },
+                { value: "05", label: "Days" },
+                { value: "59", label: "Minutes" },
+                { value: "35", label: "Seconds" },
+              ].map(({ value, label }) => (
                 <span
-                  key={item}
-                  className="flex h-12 w-12 flex-col items-center justify-center rounded-full bg-white text-black"
+                  key={label}
+                  className="flex h-14 w-14 flex-col items-center justify-center rounded-full bg-white text-black sm:h-16 sm:w-16"
                 >
-                  <strong className="text-sm leading-4">{item}</strong>
-                  <span className="text-[8px]">
-                    {["HRS", "DAYS", "DAYS"][index]}
-                  </span>
+                  <strong className="text-base leading-5">{value}</strong>
+                  <span className="text-[10px] leading-3">{label}</span>
                 </span>
               ))}
             </div>
             <Link
               href="/product"
-              className="mt-6 inline-flex h-11 items-center rounded bg-[#00FF66] px-7 text-sm font-medium text-black hover:bg-[#00e65c]"
+              className="mt-9 inline-flex h-14 w-[171px] items-center justify-center rounded bg-[#00FF66] text-base font-medium text-white transition-colors hover:bg-[#00e65c]"
             >
-              Buy Now
+              Buy Now!
             </Link>
           </div>
           <MusicArtwork />
@@ -306,7 +306,7 @@ export default function HomePage() {
           title="Explore Our Products"
         />
         <div className="mt-8">
-          <ApiProductGrid limit={8} pages />
+          <ApiProductGrid limit={8} pages arrowVariant="line" />
         </div>
         <div className="mt-10 text-center">
           <Link

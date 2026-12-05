@@ -161,16 +161,19 @@ export default function ProductsContent() {
           )}
 
           {!loading && !error && pageCount > 1 && (
-            <nav aria-label="Product pages" className="mt-8 flex justify-center gap-2">
+            <nav aria-label="Product pages" className="mt-10 flex flex-wrap justify-start gap-4 sm:gap-5">
               {Array.from({ length: pageCount }, (_, index) => index + 1).map(
                 (pageNumber) => (
                   <button
                     key={pageNumber}
                     type="button"
+                    aria-label={`Go to page ${pageNumber}`}
                     aria-current={pageNumber === page ? "page" : undefined}
                     onClick={() => setCurrentPage(pageNumber)}
-                    className={`h-8 min-w-8 px-3 text-xs text-white ${
-                      pageNumber === page ? "bg-[#DB4444]" : "bg-black"
+                    className={`flex h-9 w-9 items-center justify-center rounded-none bg-black text-sm font-medium text-white transition-colors hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DB4444] sm:h-10 sm:w-10 ${
+                      pageNumber === page
+                        ? "ring-2 ring-[#DB4444] ring-offset-2"
+                        : ""
                     }`}
                   >
                     {pageNumber}
